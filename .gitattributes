@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.ttf binary
+*.webm binary
+*.exe binary
+*.dll binary
+/MASKIT.html -text -diff linguist-generated=true
+/app/endfield.css linguist-vendored=true
+/app/fx.js linguist-vendored=true

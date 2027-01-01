@@ -1,0 +1,19 @@
+/* Standalone review controls are not part of the startup sequence. */
+#mk-review{display:flex;gap:5px;align-items:center;margin-right:14px}
+#mk-review button{height:36px;font-size:13px;gap:6px;white-space:nowrap}
+#mk-review button:first-child{background:var(--ef-signal);color:var(--ef-on-signal);padding:0 17px 0 12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+#mk-review button:first-child:hover{background:#fff}
+#mk-review button:focus-visible{outline-offset:-4px}
+#mk-review .bare{background:#333;color:#fff;padding:0 12px}
+#mk-review .bare:hover{color:#161616;background:var(--ef-signal)}
+#mk-review .bare::before{display:none}
+#mk-review svg{width:17px;height:17px}
+html.mk-film #mk-review{display:none}
+@media(max-width:760px){
+ #mk-review{margin-right:0;gap:0}
+ #mk-review button{height:44px;min-width:44px}
+ #mk-review button:first-child{padding:0}
+ header [data-open=keys]{display:none}
+}
+@media(max-width:450px){#mk-review button{font-size:11px}#mk-review button:last-child{padding:0}}
+@media(max-width:399px){#mk-review button:last-child{min-width:36px}header #export{min-width:44px;font-size:0;gap:0;padding:0}}

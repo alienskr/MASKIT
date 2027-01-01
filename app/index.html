@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+变体  yellow / neutral / standard / grid / standard / full
+主视觉  山景相片和可使用的笑脸贴纸
+页面类型  图片编辑控制台
+-->
+<html lang="zh-CN" data-ef-accent="yellow" data-ef-paper="neutral" data-ef-cut="standard" data-ef-ground="grid" data-ef-density="standard" data-ef-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'">
+<title>MASKIT</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('maskit-theme')||'light'}catch{}</script>
+<link rel="icon" type="image/x-icon" href="MASKIT.ico">
+<link rel="stylesheet" href="endfield.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="intro.css">
+</head>
+<body class="ef">
+<div id="mk-intro" hidden aria-hidden="true">
+  <div class="mk-grid"></div>
+  <div class="mk-screen">
+    <svg viewBox="-320 -300 640 600" id="mk-mark" fill="none">
+      <defs>
+        <clipPath id="mk-cut"><path d="M-900 -900H900V-12H-900Z M-900 84H900V900H-900Z"/></clipPath>
+        <clipPath id="mk-type-cut"><rect x="-165" y="-10" width="330" height="76"/></clipPath>
+        <path id="mk-bow" d="M-22 -36V-75a22 22 0 0 1 44 0V-49"/>
+      </defs>
+      <g clip-path="url(#mk-cut)">
+        <g id="mk-planes" transform="translate(0 -24)" stroke="#f7f7f5">
+          <path id="mk-guides" stroke="var(--ef-signal)" stroke-width="4" d="M-213 -139h-26l13 22M213 -139h26l-13 22M-13 251l13 22 13-22"/>
+        </g>
+      </g>
+      <g id="mk-lock">
+        <path id="mk-moat" d="M-36 -36H36V10H10V36H-36ZM16 36V16H36Z" fill="#080a0a" stroke="#080a0a" stroke-width="18"/>
+        <g id="mk-arc">
+          <use href="#mk-bow" stroke="#080a0a" stroke-width="26"/>
+          <use href="#mk-bow" stroke="var(--ef-signal)" stroke-width="10"/>
+        </g>
+        <g id="mk-case">
+          <path d="M-36 -36H36V10H10V36H-36ZM16 36V16H36Z" fill="var(--ef-signal)"/>
+          <path id="mk-key" d="M-3.9 -1a8 8 0 1 1 7.8 0V13H-3.9Z" fill="#101212"/>
+          <path id="mk-stripes" d="M-22 10L-8 -18H2L-12 10ZM-6 10L8 -18H18L4 10Z" fill="#161616"/>
+        </g>
+      </g>
+      <g id="mk-rails">
+        <g id="mk-pin-l"><path d="M-305 25H-168" stroke="#888b89" stroke-width="1.4"/><path d="M-158 25l-11 -5.5v11Z" fill="var(--ef-signal)"/></g>
+        <g id="mk-pin-r"><path d="M305 25H168" stroke="#888b89" stroke-width="1.4"/><path d="M158 25l11 -5.5v11Z" fill="var(--ef-signal)"/></g>
+      </g>
+      <g clip-path="url(#mk-type-cut)">
+        <g id="mk-type" fill="#f6f6f4" text-anchor="middle">
+          <text y="49" font-size="71" font-weight="900" transform="skewX(-9) translate(4 0)" letter-spacing="-1.3" textLength="268" lengthAdjust="spacingAndGlyphs">MASKIT</text>
+        </g>
+      </g>
+      <g id="mk-status" fill="#f6f6f4">
+        <text x="2" y="75" font-size="14" font-weight="650" letter-spacing="5" text-anchor="middle">UNLOCKED</text>
+        <path d="M-111 69H-86M86 69H111" stroke="#f6f6f4" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <div class="mk-scan"></div>
+  </div>
+  <div class="mk-raster"></div>
+  <div class="mk-beam"></div>
+  <div class="mk-edge mk-top"></div>
+  <div class="mk-edge mk-bottom"></div>
+</div>
+<script src="intro.js"></script>
+<!-- startup -->
+<script src="startup.js"></script>
+<!-- /startup -->
+<div class="ef-tri ef-in-sweep" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <svg viewBox="0 0 40 40" class="logo" aria-hidden="true"><path fill="currentColor" d="M2 2H38V25H25V38H2ZM28 38V28H38Z"/><path d="M9 25 16 11H21L14 25ZM17 25 24 11H29L22 25Z" fill="#161616"/></svg>
+  <h1>MASKIT</h1>
+  <span class="space"></span>
+  <button class="bare" data-open="keys" title="操作指南与快捷键" aria-label="操作指南与快捷键"><i data-i="keyboard"></i><span>快捷键</span></button>
+  <button class="bare" data-theme-toggle aria-label="深色模式" title="切换深浅主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+  <b class="sep"></b>
+  <button class="ef-btn" id="export" data-open="save" disabled><i data-i="download"></i>导出图片</button>
+</header>
+<main>
+  <section class="editor" aria-label="图片编辑">
+    <div class="toolbar">
+      <button class="bare" id="open" title="打开图片 (Ctrl + O)"><i data-i="folder"></i><span>打开图片</span></button>
+      <b class="sep"></b>
+      <button class="bare" id="undo" title="撤销 (Ctrl + Z)" aria-label="撤销"><i data-i="undo"></i></button>
+      <button class="bare" id="redo" title="重做 (Ctrl + Y)" aria-label="重做"><i data-i="redo"></i></button>
+      <span class="space"></span>
+      <button class="bare" id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+      <button class="bare ef-field" id="zoom" title="实际大小">100%</button>
+      <button class="bare" id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+      <b class="sep"></b>
+      <button class="bare" id="fit" title="适应画布 (0)" aria-label="适应画布"><i data-i="fit"></i></button>
+    </div>
+    <div class="board" id="board">
+      <canvas id="canvas" tabindex="0" hidden aria-label="点击图片添加贴纸，拖动贴纸调整位置，按左右方括号键切换贴纸"></canvas>
+      <canvas class="fixedLayers" id="lower" hidden aria-hidden="true"></canvas>
+      <div id="clip" hidden aria-hidden="true"><canvas class="sprite" id="moving"></canvas></div>
+      <canvas class="fixedLayers" id="upper" hidden aria-hidden="true"></canvas>
+      <div id="frame" hidden aria-hidden="true"></div>
+      <div id="empty" class="ef-in-power">
+        <div id="hero" aria-hidden="true"></div>
+        <h2>拖入图片开始编辑</h2>
+        <p>或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴截图</p>
+        <button id="pick" class="ef-btn go"><i data-i="upload"></i>选择图片</button>
+        <small class="ef-field">PNG / JPG / WEBP</small>
+      </div>
+      <div class="float" id="actions" hidden>
+        <button class="bare" id="clone" title="复制一份 (Ctrl + D)" aria-label="复制一份"><i data-i="clone"></i></button>
+        <button class="bare" id="front" title="移到最上层" aria-label="移到最上层"><i data-i="front"></i></button>
+        <button class="bare" id="back" title="移到最下层" aria-label="移到最下层"><i data-i="back"></i></button>
+        <b class="sep"></b>
+        <button class="bare remove" id="del" title="删除 (Delete)" aria-label="删除"><i data-i="trash"></i></button>
+        <button class="bare" id="finish" title="完成调整" aria-label="完成调整"><i data-i="check"></i></button>
+      </div>
+      <div id="drop" hidden>松开以打开图片</div>
+    </div>
+    <footer>
+      <span id="meta"><i data-i="shield"></i>图片仅在本机处理</span>
+      <span class="space"></span><span><i data-i="layers"></i>贴纸 <strong id="total">00</strong></span>
+    </footer>
+  </section>
+  <aside>
+    <section class="library ef-in-power" style="--i:1">
+      <div class="title">
+        <div><div class="ef-eyebrow slash">Sticker Library</div><h2>贴纸库</h2></div>
+        <button class="ef-btn small" id="import" title="从本机导入自定义贴纸"><i data-i="plus"></i>导入贴纸</button>
+      </div>
+      <nav aria-label="贴纸类别">
+        <button aria-pressed="true" data-tab="built">内置贴纸</button>
+        <button aria-pressed="false" data-tab="mine">自定义</button>
+        <button aria-pressed="false" data-tab="type">文字</button>
+      </nav>
+      <div id="built" class="tiles"></div>
+      <div id="mine" hidden>
+        <button class="addfile" id="addfile"><i data-i="upload"></i>选择或拖入贴纸图片</button>
+        <div id="uploads" class="tiles"></div>
+        <p class="hint" id="storage">导入的贴纸会保存在此浏览器中。</p>
+      </div>
+      <div id="type" hidden>
+        <input id="words" aria-label="贴纸文字" maxlength="48" type="text" placeholder="输入贴纸文字" value="保密">
+        <div class="colors"><span>底色</span><input type="color" id="bg" value="#161616" aria-label="底色"><span>字色</span><input type="color" id="fg" value="#ffffff" aria-label="字色"></div>
+        <button id="textPreview" aria-label="选择此文字贴纸"></button>
+        <button class="ef-btn go" id="useText">使用文字贴纸</button>
+      </div>
+      <p class="hint" id="guide"><i data-i="pointer"></i><span>直接拖到图片上，或选中后点击放置</span></p>
+    </section>
+    <section class="settings ef-in-power" style="--i:2">
+      <div class="title">
+        <div><div class="ef-eyebrow slash">Transform</div><h2>贴纸调整</h2></div>
+        <button class="bare" id="reset" title="恢复默认设置"><i data-i="reset"></i>重置</button>
+      </div>
+      <label for="size"><i data-i="size"></i>大小 <span class="space"></span><output id="sizeOut">25%</output></label>
+      <input type="range" id="size" min="1" max="150" value="25" title="相对原图宽度">
+      <label for="angle"><i data-i="rotate"></i>旋转 <span class="space"></span><output id="angleOut">0°</output></label>
+      <input type="range" id="angle" min="-180" max="180" value="0">
+      <div class="plate"><label for="plate"><i data-i="solid"></i>实色底板</label><input type="color" aria-label="底板颜色" id="plateColor" value="#161616"><span class="space"></span><input class="ef-switch" aria-label="实色底板" type="checkbox" id="plate"></div>
+      <p class="hint">为透明区域填色，防止内容露出。</p>
+    </section>
+  </aside>
+</main>
+<div id="carry" hidden aria-hidden="true"><canvas class="sprite" id="ghost"></canvas></div>
+<input hidden id="source" type="file" accept="image/png,image/jpeg,image/webp">
+<input hidden id="stickers" type="file" multiple accept="image/png,image/jpeg,image/webp">
+<dialog class="ef-dialog" id="save" aria-labelledby="saveTitle">
+ <div class="ef-panel">
+  <div class="ef-eyebrow slash">Export</div><h2 id="saveTitle">导出图片</h2>
+  <canvas id="preview"></canvas>
+  <p class="ef-field" id="resolution"></p>
+  <div class="ef-seg" role="radiogroup" aria-label="导出格式">
+    <label><input type="radio" name="format" value="png" checked><span>PNG</span></label>
+    <label><input type="radio" name="format" value="jpeg"><span>JPG</span></label>
+  </div>
+  <p class="hint">贴纸将合并到图片中。请确认敏感内容已完全遮住。</p>
+  <div class="ef-actions"><button class="ef-btn" data-close>取消</button><button class="ef-btn go" id="download"><i data-i="download"></i>保存图片</button></div>
+ </div>
+</dialog>
+<dialog class="ef-dialog" id="keys" aria-labelledby="keyTitle">
+ <div class="ef-panel">
+  <div class="ef-eyebrow slash">Shortcuts</div><h2 id="keyTitle">操作与快捷键</h2>
+  <p>从贴纸库直接拖到图片上，或选中后点击放置。拖出图片松开或按 Esc 可取消放置。拖动贴纸可移动，拖四角缩放，拖边框中点拉伸，拖顶部手柄旋转。</p>
+  <ul>
+   <li>打开 / 粘贴图片 <kbd>Ctrl + O / V</kbd></li>
+   <li>缩放画布 <kbd>滚轮</kbd></li><li>移动画布 <kbd>空格 + 拖动 / 中键</kbd></li>
+   <li>适应画布 <kbd>0</kbd></li>
+   <li>切换贴纸 <kbd>[ / ]</kbd></li>
+   <li>微调位置 <kbd>方向键 / Shift 加速</kbd></li>
+   <li>复制贴纸 <kbd>Ctrl + D</kbd></li><li>删除贴纸 <kbd>Delete</kbd></li>
+   <li>撤销 / 重做 <kbd>Ctrl + Z / Y</kbd></li>
+   <li>取消选择 <kbd>Esc</kbd></li><li>导出图片 <kbd>Ctrl + S</kbd></li>
+  </ul>
+  <div class="ef-actions"><button class="ef-btn go" data-close>知道了</button></div>
+ </div>
+</dialog>
+<dialog class="ef-dialog" id="confirm" aria-labelledby="question">
+ <div class="ef-panel">
+  <div class="ef-eyebrow slash">Confirm</div><h2 id="question"></h2><p id="detail"></p>
+  <div class="ef-actions"><button class="ef-btn" data-close>取消</button><button id="yes" class="ef-btn go" data-close="yes">确定</button></div>
+ </div>
+</dialog>
+<script src="fx.js"></script>
+<script src="art.js"></script>
+<script src="hana.js"></script>
+<script src="app.js"></script>
+</body></html>

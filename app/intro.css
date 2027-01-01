@@ -1,0 +1,13 @@
+#mk-intro{position:fixed;inset:0;overflow:hidden;isolation:isolate;z-index:100;background:#080a0a;color:#f6f6f4;cursor:pointer;user-select:none;touch-action:manipulation}
+#mk-intro *{pointer-events:none}
+.mk-screen,.mk-grid,.mk-raster{position:absolute;inset:0}
+.mk-grid{background:linear-gradient(to right,#151717 1px,transparent 1px) center/ clamp(62px,9.2vh,116px) 100%}
+.mk-raster{background:repeating-linear-gradient(0deg,transparent 0 2px,#000 2px 4px)}
+.mk-screen{display:grid;place-items:center}
+#mk-mark{display:block;width:min(100vw,93vh);height:auto;overflow:visible;font-family:var(--ef-font-ui);font-stretch:125%}
+.mk-scan,.mk-beam,.mk-edge{position:absolute;left:0;width:100%;height:2px;background:#f6f6f4;top:50%}
+.mk-scan{top:0;height:1px}
+.mk-edge{background:var(--ef-signal);height:3px}
+.mk-bottom{margin-top:-3px}
+html.mk-boot .ef :is(.ef-in-power,.ef-in-come,.ef-in-sweep){animation:none}
+@media(prefers-reduced-motion:reduce){#mk-intro{display:none}}

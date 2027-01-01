@@ -1,0 +1,28 @@
+# Local builds, test output and caches
+.build/
+**/bin/
+**/obj/
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+*.log
+*.tmp
+*.user
+*.suo
+.env
+.env.*
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Browser profile data
+*.WebView2/
+*.sqlite*
+*.db
+test-profile/
+
+# Generated review page (rebuild with node motion/build.mjs)
+/MASKIT-Unlock.html
