@@ -477,7 +477,7 @@ function showTab(id){
  for(const btn of document.querySelectorAll('[data-tab]')){
   const active=btn.dataset.tab===id
   btn.setAttribute('aria-pressed',String(active))
-  $(btn.dataset.tab).hidden=!active
+  $(btn.dataset.tab).inert=!active
  }
  if(id==='type')buildText()
 }

@@ -71,6 +71,16 @@ internal class Verify : Maskit
                 File.AppendAllText(Log,"Startup animation loaded\n");
             }
             await Wait("!document.querySelector('#mk-intro,#mk-review') && !document.documentElement.classList.contains('mk-boot')");
+            if(await JS(@"(() => {
+                const bounds = () => JSON.stringify(['nav','#guide','.settings'].map(s=>
+                    document.querySelector(s).getBoundingClientRect().toJSON()))
+                const initial=bounds()
+                return ['mine','type','built'].every(id=>{
+                    document.querySelector('[data-tab='+id+']').click()
+                    return bounds()===initial && getComputedStyle($(id)).visibility==='visible'
+                })
+            })()")!="true") throw new Exception("Sticker library moved during tab change");
+            File.AppendAllText(Log,"Library tab positions OK\n");
             await JS(@"const sample=document.createElement('canvas');sample.width=1024;sample.height=768;
               const g=sample.getContext('2d');g.fillStyle='#bbccdd';g.fillRect(0,0,1024,768);
               sample.toBlob(b=>openFile(new File([b],'test.png',{type:'image/png'})))");

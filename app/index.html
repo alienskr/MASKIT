@@ -132,12 +132,12 @@
         <button aria-pressed="false" data-tab="type">文字</button>
       </nav>
       <div id="built" class="tiles"></div>
-      <div id="mine" hidden>
+      <div id="mine" inert>
         <button class="addfile" id="addfile"><i data-i="upload"></i>选择或拖入贴纸图片</button>
         <div id="uploads" class="tiles"></div>
         <p class="hint" id="storage">导入的贴纸会保存在此浏览器中。</p>
       </div>
-      <div id="type" hidden>
+      <div id="type" inert>
         <input id="words" aria-label="贴纸文字" maxlength="48" type="text" placeholder="输入贴纸文字" value="保密">
         <div class="colors"><span>底色</span><input type="color" id="bg" value="#161616" aria-label="底色"><span>字色</span><input type="color" id="fg" value="#ffffff" aria-label="字色"></div>
         <button id="textPreview" aria-label="选择此文字贴纸"></button>
